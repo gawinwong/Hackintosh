@@ -8,6 +8,8 @@
 
 **已完成并由 GitHub Actions 验证**：OpenCore 1.0.8 + 配套 BOOTx64/OpenRuntime/OpenCanopy/OpenLinuxBoot；Lilu 1.7.2、VirtualSMC 1.3.8、WhateverGreen 1.7.1、NVMeFix 1.1.3、VoodooPS2 2.3.7、USBToolBox 1.2.0、RealtekRTL8111 3.0.0、IntelBluetooth 2.4.0、BlueToolFixup 2.7.2、Tahoe AirportItlwm 2.4.0-alpha，以及 NVIDIA 配置使用的 AMFIPass 1.4.1。保留原机 UTBMap、ACPI 与 HfsPlus.efi，取消禁用 dGPU 的 SSDT/设备属性。实际版本和下载资产见 [DRIVER-VERSIONS.json](DRIVER-VERSIONS.json)。
 
+**配置修复（build_tahoe.py）**：`Kernel.Add` 现按 Monterey 顺序注册 VoodooPS2Controller 的 4 个内嵌 PlugIns（VoodooInput / VoodooPS2Keyboard / VoodooPS2Mouse / VoodooPS2Trackpad），否则内置键盘/触摸板不工作；`sync()` 不再把用户自定义键裁剪成 Sample.plist 的示例键，`DeviceProperties.Add` 保留 UHD 630 的 `PciRoot(0x0)/Pci(0x2,0x0)` 与声卡 `PciRoot(0x0)/Pci(0x1F,0x3)`，`NVRAM` 保留 `UIScale`，键盘布局统一为 OC 1.0.8 字节格式 `en-US:0`。公开仓库只保留占位 SMBIOS（`SystemUUID` 为空），真实序列号请本地生成。
+
 **拿到 USB 可用的完整目录**：
 - 直接下载 [Tahoe/EFI-install](EFI-install) 或 GitHub Actions 的 `Tahoe-Z7-CT7PRO-experimental` Artifact（包含 EFI-install.zip 与 EFI-nvidia.zip）。将 `EFI-install` **目录里面的 BOOT 与 OC 文件夹** 放入 USB 的 `EFI` 文件夹：最终应为 `EFI/BOOT/BOOTx64.efi` 和 `EFI/OC/config.plist`。**不可形成 EFI/EFI-install/OC**。
 - 准备一份**独立、未修改的 Monterey 恢复 EFI U 盘**。新系统最好装在另一块 SSD 或备份确认的独立分区；不要抹掉旧 Windows/Monterey 数据。
